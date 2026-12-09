@@ -46,6 +46,7 @@ export default function Blog() {
     content: '',
     author: 'Admin',
     authorRole: 'Founder & Mentor',
+    authorImage: '',
     readTime: '5 min read',
     publishedDate: new Date().toISOString().split('T')[0],
     tags: [],
@@ -88,6 +89,7 @@ export default function Blog() {
         content: '',
         author: 'Admin',
         authorRole: 'Founder & Mentor',
+        authorImage: '',
         readTime: '5 min read',
         publishedDate: new Date().toISOString().split('T')[0],
         tags: [],
@@ -399,11 +401,21 @@ export default function Blog() {
                   </div>
                   <div>
                     <label className="label-text">Author Role</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={formData.authorRole}
                       onChange={(e) => setFormData({ ...formData, authorRole: e.target.value })}
-                      className="input-field" placeholder="e.g. Founder & Mentor" required 
+                      className="input-field" placeholder="e.g. Founder & Mentor" required
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <ImageUploadField
+                      label="Author Photo (optional)"
+                      value={formData.authorImage}
+                      onChange={(url) => setFormData({ ...formData, authorImage: url })}
+                      folder="blog/authors"
+                      hint="Square photo works best. If left empty, the author's initial is shown."
+                      previewClassName="w-16 h-16 rounded-full"
                     />
                   </div>
                   <div className="md:col-span-2">

@@ -16,7 +16,8 @@ import {
   ChevronRight,
   ShoppingBag,
   AlertCircle,
-  Loader2
+  Loader2,
+  Download
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Student } from '../types';
@@ -37,6 +38,10 @@ interface UserDoc {
   role?: string;
   createdAt?: unknown;
   joinedDate?: string;
+  education?: string;
+  branch?: string;
+  examGoal?: string;
+  passingYear?: string;
 }
 
 interface PurchaseDoc {
@@ -100,6 +105,10 @@ export default function Students() {
             email: u.email || '—',
             joinedAt: toISO(u.createdAt) || u.joinedDate || '',
             purchasedCount: byUid[(u.uid || (u as any).id) as string]?.length || 0,
+            education: u.education || '',
+            branch: u.branch || '',
+            examGoal: u.examGoal || '',
+            passingYear: u.passingYear || '',
           }))
           // Newest first.
           .sort((a, b) => (b.joinedAt || '').localeCompare(a.joinedAt || ''));
@@ -163,6 +172,35 @@ export default function Students() {
 
   const selectedPurchases = selectedStudent ? (purchasesByUid[selectedStudent.id] || []) : [];
 
+  // Export the (filtered) student details to a CSV the admin can open in Excel.
+  const exportCsv = () => {
+    const rows = filteredStudents;
+    if (rows.length === 0) return;
+    const headers = ['Name', 'Email', 'Phone', 'Education', 'Branch', 'Exam Goal', 'Passing Year', 'PDFs Owned', 'Joined'];
+    const esc = (v: unknown) => {
+      const s = String(v ?? '').replace(/"/g, '""');
+      return /[",\n\r]/.test(s) ? `"${s}"` : s;
+    };
+    const lines = [headers.join(',')];
+    rows.forEach((s) => {
+      lines.push([
+        s.name, s.email, s.phone, s.education || '', s.branch || '',
+        s.examGoal || '', s.passingYear || '', s.purchasedCount,
+        s.joinedAt ? formatDate(s.joinedAt) : '',
+      ].map(esc).join(','));
+    });
+    const csv = '﻿' + lines.join('\r\n'); // BOM so Excel reads UTF-8
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `students-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -172,6 +210,13 @@ export default function Students() {
             {isLoading ? 'Loading student records…' : `${students.length} registered ${students.length === 1 ? 'student' : 'students'}.`}
           </p>
         </div>
+        <button
+          onClick={exportCsv}
+          disabled={filteredStudents.length === 0}
+          className="inline-flex items-center gap-2 bg-game-teal text-white font-bold px-5 py-2.5 rounded-xl hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed self-start"
+        >
+          <Download className="w-4 h-4" /> Export CSV{searchTerm && filteredStudents.length !== students.length ? ` (${filteredStudents.length})` : ''}
+        </button>
       </div>
 
       <div className="admin-card">

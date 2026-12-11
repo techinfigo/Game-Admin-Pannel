@@ -285,6 +285,10 @@ export interface Student {
   email: string;
   joinedAt: string;
   purchasedCount: number;
+  education?: string;
+  branch?: string;
+  examGoal?: string;
+  passingYear?: string;
 }
 
 export interface Transaction {

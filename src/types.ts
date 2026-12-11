@@ -21,6 +21,11 @@ export interface SiteSettings {
   iosAppLink: string;
   address: string;
   mentorship1on1Fee?: number;   // ₹ amount for the About-page 1:1 Mentorship button
+  // Referral program (Course page "Invite Friends & Unlock Exclusive Rewards" card)
+  referralCode?: string;
+  referralReward?: string;        // e.g. "Rs. 500 OFF"
+  referralRewardNote?: string;    // e.g. "On next course purchase"
+  referralDescription?: string;   // the short paragraph under the heading
 }
 
 export interface MentorshipLead {

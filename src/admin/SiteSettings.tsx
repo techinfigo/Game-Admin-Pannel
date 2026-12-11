@@ -26,7 +26,11 @@ const DEFAULT_SETTINGS: SiteSettings = {
   whatsappChannel: '',
   androidAppLink: '',
   iosAppLink: '',
-  address: '123, Tech Park, Hyderabad, India'
+  address: '123, Tech Park, Hyderabad, India',
+  referralCode: 'GAME2025',
+  referralReward: 'Rs. 500 OFF',
+  referralRewardNote: 'On next course purchase',
+  referralDescription: 'Knowledge grows when shared. Invite your friends to GAME Academy. When they enroll, you both get Rs. 500 OFF and premium study kits.',
 };
 
 export default function SiteSettingsPage() {
@@ -384,6 +388,41 @@ export default function SiteSettingsPage() {
                 />
                 <Smartphone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Referral Program Section */}
+        <section className="admin-card">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-11 h-11 rounded-2xl bg-game-teal/10 flex items-center justify-center text-game-teal shrink-0">
+              <LinkIcon className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-slate-800">Referral Program</h2>
+              <p className="text-sm text-slate-500">The "Invite Friends &amp; Unlock Exclusive Rewards" card on the Courses page.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label className="label-text">Referral Code</label>
+              <input type="text" name="referralCode" value={settings.referralCode ?? ''} onChange={handleInputChange}
+                className="input-field" placeholder="e.g. GAME2025" />
+            </div>
+            <div>
+              <label className="label-text">Reward (big text)</label>
+              <input type="text" name="referralReward" value={settings.referralReward ?? ''} onChange={handleInputChange}
+                className="input-field" placeholder="e.g. Rs. 500 OFF" />
+            </div>
+            <div>
+              <label className="label-text">Reward note (small text)</label>
+              <input type="text" name="referralRewardNote" value={settings.referralRewardNote ?? ''} onChange={handleInputChange}
+                className="input-field" placeholder="e.g. On next course purchase" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="label-text">Description</label>
+              <textarea name="referralDescription" value={settings.referralDescription ?? ''} onChange={handleInputChange}
+                className="input-field min-h-[80px]" placeholder="Short line shown under the heading" />
             </div>
           </div>
         </section>

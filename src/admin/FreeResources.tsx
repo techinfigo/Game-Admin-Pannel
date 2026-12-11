@@ -36,6 +36,17 @@ const COLLECTION = 'resources';
 // A resource can be placed in several of these at once.
 const CONTENT_CATEGORIES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Question Banks', 'PYQ Booklets', 'Videos'];
 
+// Branch & Subject options — must match the website's filter options so a
+// tagged resource actually shows up when a student picks that branch/subject.
+const BRANCHES = ['Mechanical', 'Civil', 'Electrical', 'Electronics', 'Computer Science'];
+const SUBJECTS = [
+  'Engineering Mathematics', 'Engineering Mechanics', 'Strength of Materials',
+  'Fluid Mechanics', 'Thermodynamics', 'Theory of Machines', 'Machine Design',
+  'Heat Transfer', 'Manufacturing Engineering', 'Structural Analysis',
+  'RCC & Steel Structures', 'Geotechnical Engineering', 'Environmental Engineering',
+  'Transportation Engineering', 'Surveying', 'General Aptitude',
+];
+
 export default function FreeResources() {
   const [resources, setResources] = useState<FreeResource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -56,6 +67,8 @@ export default function FreeResources() {
     price: '',
     tag: '',
     examTag: '',
+    branch: '',
+    subject: '',
     contentCategories: []
   });
 
@@ -95,6 +108,8 @@ export default function FreeResources() {
         price: '',
         tag: '',
         examTag: '',
+        branch: '',
+        subject: '',
         contentCategories: []
       });
     }
@@ -373,6 +388,32 @@ export default function FreeResources() {
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+
+                {/* Branch & Subject (power the website filters) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="label-text">Engineering branch (website filter)</label>
+                    <select
+                      value={formData.branch || ''}
+                      onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
+                      className="input-field"
+                    >
+                      <option value="">— None —</option>
+                      {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label-text">Subject (website filter)</label>
+                    <select
+                      value={formData.subject || ''}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="input-field"
+                    >
+                      <option value="">— None —</option>
+                      {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
                   </div>
                 </div>
 

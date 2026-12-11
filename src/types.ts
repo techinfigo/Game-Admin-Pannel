@@ -61,6 +61,8 @@ export interface FreeResource {
   examTag: string;
   type: string;            // content type: pdf / video / note / link
   contentCategories?: string[]; // one resource can appear in several site categories
+  branch?: string;         // engineering branch, for the website Branch filter
+  subject?: string;        // subject, for the website Subject filter
 }
 
 export type JobStatus = 'Open' | 'Closed' | 'Yet to start';
@@ -271,6 +273,8 @@ export interface PdfItem {
   resourceDetails?: string[];
   reviews?: PdfReview[];
   contentCategories?: string[]; // one PDF can appear in several site categories
+  branch?: string;         // engineering branch, for the website Branch filter
+  subject?: string;        // subject, for the website Subject filter
 }
 
 export interface PdfReview {

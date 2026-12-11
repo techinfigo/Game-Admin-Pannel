@@ -154,6 +154,7 @@ export interface BlogPost {
   category: string;       // e.g. "Strategy", "Technical", "Career"
   author: string;
   authorRole: string;     // e.g. "Founder & Mentor", "Senior Faculty"
+  authorImage?: string;   // optional author photo; falls back to initial on the site
   readTime: string;       // e.g. "8 min read"
   coverImageUrl: string;
   excerpt: string;

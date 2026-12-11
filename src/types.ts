@@ -60,6 +60,7 @@ export interface FreeResource {
   tag: string;             // for paid items, e.g. "Best Seller"
   examTag: string;
   type: string;            // content type: pdf / video / note / link
+  contentCategories?: string[]; // one resource can appear in several site categories
 }
 
 export type JobStatus = 'Open' | 'Closed' | 'Yet to start';
@@ -269,6 +270,7 @@ export interface PdfItem {
   purchaseIncludes?: string[];
   resourceDetails?: string[];
   reviews?: PdfReview[];
+  contentCategories?: string[]; // one PDF can appear in several site categories
 }
 
 export interface PdfReview {

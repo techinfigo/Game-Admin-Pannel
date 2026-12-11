@@ -28,6 +28,10 @@ const PAGE_SIZE = 10;
 
 const COLLECTION = 'pdfs';
 
+// Site content categories (the "Find your study material" tabs). A PDF can be
+// placed in several of these at once.
+const CONTENT_CATEGORIES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Question Banks', 'PYQ Booklets', 'Videos'];
+
 const emptyForm: Partial<PdfItem> = {
   title: '',
   description: '',
@@ -44,7 +48,8 @@ const emptyForm: Partial<PdfItem> = {
   images: [],
   purchaseIncludes: [],
   resourceDetails: [],
-  reviews: []
+  reviews: [],
+  contentCategories: []
 };
 
 export default function PdfStore() {
@@ -355,7 +360,32 @@ export default function PdfStore() {
                     <label className="label-text">Content Category</label>
                     <input type="text" value={formData.category} onChange={(e) => setFormData({ ...formData, category: e.target.value })} className="input-field" placeholder="e.g. Question Bank" required />
                   </div>
-                  
+
+                  <div className="md:col-span-2">
+                    <label className="label-text">Content categories (website)</label>
+                    <p className="text-[10px] text-slate-400 mb-2">Tick every "Find your study material" category this PDF should appear under.</p>
+                    <div className="flex flex-wrap gap-2">
+                      {CONTENT_CATEGORIES.map((c) => {
+                        const selected = (formData.contentCategories || []).includes(c);
+                        return (
+                          <button
+                            type="button"
+                            key={c}
+                            onClick={() => setFormData((prev) => {
+                              const cur = prev.contentCategories || [];
+                              return { ...prev, contentCategories: cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c] };
+                            })}
+                            className={`px-3 py-1.5 rounded-full text-sm font-bold border transition-all ${
+                              selected ? 'bg-game-teal text-white border-game-teal' : 'bg-white text-slate-600 border-slate-200 hover:border-game-teal/40'
+                            }`}
+                          >
+                            {c}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div className="md:col-span-2 p-4 bg-slate-50 rounded-2xl space-y-4">
                     <div className="flex items-center justify-between">
                       <label className="flex items-center gap-2 cursor-pointer">

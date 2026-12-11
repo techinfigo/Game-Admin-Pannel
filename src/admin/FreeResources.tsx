@@ -32,6 +32,10 @@ const PAGE_SIZE = 10;
 
 const COLLECTION = 'resources';
 
+// Site content categories (the "Find your study material" tabs on the website).
+// A resource can be placed in several of these at once.
+const CONTENT_CATEGORIES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets', 'Question Banks', 'PYQ Booklets', 'Videos'];
+
 export default function FreeResources() {
   const [resources, setResources] = useState<FreeResource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -51,7 +55,8 @@ export default function FreeResources() {
     action: 'Watch Now',
     price: '',
     tag: '',
-    examTag: ''
+    examTag: '',
+    contentCategories: []
   });
 
   const loadResources = async () => {
@@ -89,7 +94,8 @@ export default function FreeResources() {
         action: 'Watch Now',
         price: '',
         tag: '',
-        examTag: ''
+        examTag: '',
+        contentCategories: []
       });
     }
     setIsModalOpen(true);
@@ -341,6 +347,32 @@ export default function FreeResources() {
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                       className="input-field" placeholder="e.g. Video Series, PDF Notes" required 
                     />
+                  </div>
+                </div>
+
+                {/* Content categories (multi-select) — where this shows on the website */}
+                <div>
+                  <label className="label-text">Content categories (website)</label>
+                  <p className="text-[10px] text-slate-400 mb-2">Tick every "Find your study material" category this resource should appear under.</p>
+                  <div className="flex flex-wrap gap-2">
+                    {CONTENT_CATEGORIES.map((c) => {
+                      const selected = (formData.contentCategories || []).includes(c);
+                      return (
+                        <button
+                          type="button"
+                          key={c}
+                          onClick={() => setFormData((prev) => {
+                            const cur = prev.contentCategories || [];
+                            return { ...prev, contentCategories: cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c] };
+                          })}
+                          className={`px-3 py-1.5 rounded-full text-sm font-bold border transition-all ${
+                            selected ? 'bg-game-teal text-white border-game-teal' : 'bg-white text-slate-600 border-slate-200 hover:border-game-teal/40'
+                          }`}
+                        >
+                          {c}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 

@@ -29,6 +29,7 @@ const FeedbackScreenshots = React.lazy(() => import('./admin/FeedbackScreenshots
 const HeroSlides = React.lazy(() => import('./admin/HeroSlides'));
 const ExamPages = React.lazy(() => import('./admin/ExamPages'));
 const Webinars = React.lazy(() => import('./admin/Webinars'));
+const WebinarLeads = React.lazy(() => import('./admin/WebinarLeads'));
 const CourseBanners = React.lazy(() => import('./admin/CourseBanners'));
 const PdfStore = React.lazy(() => import('./admin/PdfStore'));
 const Students = React.lazy(() => import('./admin/Students'));
@@ -155,6 +156,11 @@ export default function App() {
             <Route path="webinars" element={
               <React.Suspense fallback={<Loading />}>
                 <Webinars />
+              </React.Suspense>
+            } />
+            <Route path="webinar-leads" element={
+              <React.Suspense fallback={<Loading />}>
+                <WebinarLeads />
               </React.Suspense>
             } />
             <Route path="pdf-store" element={

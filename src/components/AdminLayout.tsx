@@ -53,6 +53,7 @@ const navGroups = [
       { path: '/admin/hero', icon: MonitorPlay, label: 'Hero Slides' },
       { path: '/admin/exam-pages', icon: FileStack, label: 'Exam Pages' },
       { path: '/admin/webinars', icon: Radio, label: 'Webinars' },
+      { path: '/admin/webinar-leads', icon: Users, label: 'Webinar Leads' },
       { path: '/admin/courses', icon: GraduationCap, label: 'Courses' },
       { path: '/admin/course-banners', icon: GalleryHorizontalEnd, label: 'Course Banners' },
       { path: '/admin/jobs', icon: Briefcase, label: 'Job Updates' },

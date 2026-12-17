@@ -1,6 +1,7 @@
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { SiteSettings } from "../types";
+import { toast } from "../lib/toast";
 
 const SETTINGS_DOC_REF = doc(db, "settings", "site");
 
@@ -13,5 +14,11 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 }
 
 export async function saveSiteSettings(data: SiteSettings): Promise<void> {
-  await setDoc(SETTINGS_DOC_REF, data, { merge: true });
+  try {
+    await setDoc(SETTINGS_DOC_REF, data, { merge: true });
+    toast('Settings saved');
+  } catch (error) {
+    toast('Could not save settings. Please try again.', 'error');
+    throw error;
+  }
 }

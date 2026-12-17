@@ -193,15 +193,6 @@ export default function Courses() {
     setCategoriesError(null);
   };
 
-  // Discount % calculated from Price & Original Price, using the EXACT same
-  // formula as the website course grid, so the panel always matches the site.
-  const calcDiscount = (price?: string, originalPrice?: string) => {
-    const p = parseInt((price || '').replace(/[^\d]/g, ''));
-    const op = parseInt((originalPrice || '').replace(/[^\d]/g, ''));
-    if (isNaN(p) || isNaN(op) || op <= 0 || p > op) return '';
-    return `${Math.round(((op - p) / op) * 100)}% OFF`;
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
@@ -213,9 +204,7 @@ export default function Courses() {
     }
     setCategoriesError(null);
 
-    // Always store the auto-calculated discount so it stays in sync with the site.
-    const discount = calcDiscount(formData.price, formData.originalPrice);
-    const dataToSave = { ...formData, discount, categories, category: categories[0] || '' };
+    const dataToSave = { ...formData, categories, category: categories[0] || '' };
 
     try {
       if (editingCourse) {
@@ -504,19 +493,19 @@ export default function Courses() {
                       />
                     </div>
                     <div>
-                      <label className="label-text">Discount (auto)</label>
+                      <label className="label-text">Discount Label</label>
                       <div className="relative">
                         <input
                           type="text"
-                          value={calcDiscount(formData.price, formData.originalPrice) || '—'}
-                          readOnly
-                          tabIndex={-1}
-                          title="Calculated automatically from Selling Price and Original Price — matches the website."
-                          className="input-field pl-10 bg-slate-50 text-slate-500 cursor-not-allowed font-bold"
+                          value={formData.discount}
+                          onChange={(e) => setFormData({ ...formData, discount: e.target.value })}
+                          className="input-field pl-10"
+                          placeholder="e.g. 50% OFF"
+                          required
                         />
                         <Percent className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1">Auto-calculated from the two prices — same as the website.</p>
+                      <p className="text-[11px] text-slate-400 mt-1">This exact text shows as the discount on the website.</p>
                     </div>
                   </div>
                 </div>

@@ -25,6 +25,7 @@ interface WalkAwayItem { title: string; line: string; }
 interface AgendaItem { name: string; line: string; minutes: string; }
 interface ResultItem { name: string; exam: string; result: string; photo?: string; }
 interface ReviewItem { name: string; stars: number; quote: string; attended: string; }
+interface UpcomingItem { tag: string; title: string; audience: string; }
 interface FaqItem { q: string; a: string; }
 interface WhoForQuestion { kicker: string; heading: string; question: string; options: string[]; correctIndex: number; answerLine: string; }
 
@@ -51,6 +52,7 @@ interface WebinarContent {
   offer?: string;
   results?: ResultItem[];
   reviews?: ReviewItem[];
+  upcoming?: UpcomingItem[];
   faqCustom?: FaqItem;
   yearChips: string[];
   branchChips: string[];
@@ -460,6 +462,18 @@ export default function Webinars() {
               </ItemShell>
             ))}
             <AddButton label="Add review" onClick={() => addItem('reviews', { name: '', stars: 5, quote: '', attended: '' })} />
+          </SectionCard>
+
+          {/* NEXT ON THE SCHEDULE (optional) */}
+          <SectionCard icon={Calendar} title="Next on the schedule (optional)" subtitle="Upcoming webinars shown near the bottom of the page. The whole section stays hidden until you add at least one.">
+            {(data.upcoming || []).map((u: UpcomingItem, i: number) => (
+              <ItemShell key={i} index={i} onRemove={() => removeItem('upcoming', i)}>
+                <Field label="Date / time label" hint="e.g. Sat 28 Dec · 7 PM IST"><input className="input-field" value={u.tag} onChange={e => updateItem('upcoming', i, { tag: e.target.value })} /></Field>
+                <Field label="Title"><input className="input-field" value={u.title} onChange={e => updateItem('upcoming', i, { title: e.target.value })} /></Field>
+                <Field label="Audience"><input className="input-field" value={u.audience} onChange={e => updateItem('upcoming', i, { audience: e.target.value })} /></Field>
+              </ItemShell>
+            ))}
+            <AddButton label="Add upcoming webinar" onClick={() => addItem('upcoming', { tag: '', title: '', audience: '' })} />
           </SectionCard>
 
           {/* FAQ custom (optional) */}

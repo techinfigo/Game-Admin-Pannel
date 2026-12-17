@@ -7,6 +7,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AdminLayout from './components/AdminLayout';
 import ProtectedRoute from './components/ProtectedRoute';
+import Toaster from './components/Toaster';
 import { AuthProvider } from './context/AuthContext';
 
 const Login = React.lazy(() => import('./pages/Login'));
@@ -50,6 +51,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Toaster />
         <Routes>
           <Route path="/" element={<Navigate to="/admin" replace />} />
           <Route

@@ -253,7 +253,7 @@ export default function Webinars() {
     try {
       await setSingle(COLLECTION, DOC_PREFIX + slug, { ...data, slug });
       setSlugs(prev => Array.from(new Set([...prev, slug])));
-      setMessage({ type: 'ok', text: 'Saved! Changes appear on the webinar page within ~5 minutes. Use “Visit page” to see it.' });
+      setMessage({ type: 'ok', text: 'Saved! Changes appear on the webinar page within about a minute. Use “Visit page” to see it.' });
     } catch (err: any) {
       const code = err?.code || err?.message || 'unknown error';
       setMessage({ type: 'err', text: `Could not save (${code}). Please screenshot this and send it to the developer.` });

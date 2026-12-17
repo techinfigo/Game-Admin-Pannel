@@ -198,10 +198,23 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
   );
 }
 function Chips({ label, value, onChange, hint }: { label: string; value: string[]; onChange: (v: string[]) => void; hint?: string; }) {
+  const list = value && value.length ? value : [''];
+  const update = (i: number, v: string) => onChange(list.map((x, idx) => (idx === i ? v : x)));
+  const add = () => onChange([...list, '']);
+  const remove = (i: number) => { const next = list.filter((_, idx) => idx !== i); onChange(next.length ? next : ['']); };
   return (
-    <Field label={label} hint={hint || 'One per line.'}>
-      <textarea className="input-field min-h-[90px]" value={(value || []).join('\n')}
-        onChange={e => onChange(e.target.value.split('\n').map(s => s.trim()).filter(Boolean))} />
+    <Field label={label} hint={hint || 'Add as many options as you like — tap “Add option” for a 6th, 7th, and so on.'}>
+      <div className="space-y-2">
+        {list.map((opt, i) => (
+          <div key={i} className="flex items-center gap-2">
+            <input className="input-field flex-1" value={opt} placeholder={`Option ${i + 1}`} onChange={e => update(i, e.target.value)} />
+            <button type="button" onClick={() => remove(i)} title="Remove option" className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all shrink-0"><Trash2 className="w-4 h-4" /></button>
+          </div>
+        ))}
+        <button type="button" onClick={add} className="w-full border-2 border-dashed border-slate-200 text-slate-500 hover:border-game-teal hover:text-game-teal rounded-xl py-2 text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+          <Plus className="w-4 h-4" /> Add option
+        </button>
+      </div>
     </Field>
   );
 }
@@ -253,7 +266,18 @@ export default function Webinars() {
   const handleSave = async () => {
     setIsSaving(true); setMessage(null);
     try {
-      await setSingle(COLLECTION, DOC_PREFIX + slug, { ...data, slug });
+      // Drop any blank options before saving so empty chips never render.
+      const clean = (arr?: string[]) => (arr || []).map(s => s.trim()).filter(Boolean);
+      const payload = {
+        ...data,
+        slug,
+        yearChips: clean(data.yearChips),
+        branchChips: clean(data.branchChips),
+        q3Chips: clean(data.q3Chips),
+        ...(data.whoForBullets ? { whoForBullets: clean(data.whoForBullets) } : {}),
+        ...(data.whoForQuestion ? { whoForQuestion: { ...data.whoForQuestion, options: clean(data.whoForQuestion.options) } } : {}),
+      };
+      await setSingle(COLLECTION, DOC_PREFIX + slug, payload);
       setSlugs(prev => Array.from(new Set([...prev, slug])));
       setMessage({ type: 'ok', text: 'Saved! Changes appear on the webinar page within about a minute. Use “Visit page” to see it.' });
     } catch (err: any) {

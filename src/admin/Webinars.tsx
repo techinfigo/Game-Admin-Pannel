@@ -41,6 +41,7 @@ interface WebinarContent {
   timeLabel: string;
   reportByLabel: string;
   platform: string;
+  joinUrl?: string;
   whoForHeading: string;
   whoForBullets?: string[];
   whoForQuestion?: WhoForQuestion;
@@ -385,6 +386,7 @@ export default function Webinars() {
               <Field label="Report-by label"><input className="input-field" value={data.reportByLabel} onChange={e => set({ reportByLabel: e.target.value })} /></Field>
             </div>
             <Field label="Platform" hint="e.g. GAME Live App / YouTube Live"><input className="input-field" value={data.platform} onChange={e => set({ platform: e.target.value })} /></Field>
+            <Field label="Joining link (optional)" hint="Paste the GAME Live App / YouTube Live link. When set, the “Your joining link” button on the admit card opens it. Leave empty to show just the platform name."><input className="input-field" value={data.joinUrl || ''} onChange={e => set({ joinUrl: e.target.value })} /></Field>
             <Field label="Admit-card “For” line" hint="Who the admit card says it is for."><input className="input-field" value={data.admitFor} onChange={e => set({ admitFor: e.target.value })} /></Field>
           </SectionCard>
 

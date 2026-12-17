@@ -51,6 +51,7 @@ interface WebinarContent {
   agenda: AgendaItem[];
   host: { name: string; title: string; bio: string; photo?: string };
   offer?: string;
+  offerNote?: string;
   results?: ResultItem[];
   reviews?: ReviewItem[];
   upcoming?: UpcomingItem[];
@@ -458,6 +459,7 @@ export default function Webinars() {
             <Field label="Host bio"><textarea className="input-field min-h-[80px]" value={data.host.bio} onChange={e => set({ host: { ...data.host, bio: e.target.value } })} /></Field>
             <ImageUploadField label="Host photo (optional)" value={data.host.photo} onChange={url => set({ host: { ...data.host, photo: url } })} folder={`webinars/${slug}`} hint="Square 400 × 400 px works well." previewClassName="w-16 h-16" />
             <Field label="Attendee offer (optional)"><input className="input-field" value={data.offer || ''} onChange={e => set({ offer: e.target.value })} /></Field>
+            <Field label="Offer ticket — bottom line (optional)" hint="The small line on the offer ticket stub. Leave empty to show the live date & time."><input className="input-field" value={data.offerNote || ''} onChange={e => set({ offerNote: e.target.value })} /></Field>
           </SectionCard>
 
           {/* RESULTS (optional) */}

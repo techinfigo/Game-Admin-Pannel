@@ -34,7 +34,8 @@ import {
   CreditCard,
   FileStack,
   Ticket,
-  Radio
+  Radio,
+  ClipboardList
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
@@ -52,6 +53,7 @@ const navGroups = [
     items: [
       { path: '/admin/hero', icon: MonitorPlay, label: 'Hero Slides' },
       { path: '/admin/exam-pages', icon: FileStack, label: 'Exam Pages' },
+      { path: '/admin/test-series-page', icon: ClipboardList, label: 'Test Series Page' },
       { path: '/admin/webinars', icon: Radio, label: 'Webinars' },
       { path: '/admin/webinar-leads', icon: Users, label: 'Webinar Leads' },
       { path: '/admin/courses', icon: GraduationCap, label: 'Courses' },

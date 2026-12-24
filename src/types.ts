@@ -10,6 +10,7 @@ export interface SiteSettings {
   phone: string;
   whatsappNumber: string;
   email: string;
+  notifyEmail?: string;          // where PDF-sale / booking notifications are sent
   classplusPortalLink: string;
   instagram: string;
   youtube: string;

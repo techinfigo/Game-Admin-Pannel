@@ -35,13 +35,25 @@ const CONTENT_CATEGORIES = ['Revision Notes', 'Lecture Notes', 'Formula Sheets',
 // Branch & Subject options — must match the website's filter options so a
 // tagged PDF actually shows up when a student picks that branch/subject.
 const BRANCHES = ['Mechanical', 'Civil', 'Electrical', 'Electronics', 'Computer Science'];
-const SUBJECTS = [
-  'Engineering Mathematics', 'Engineering Mechanics', 'Strength of Materials',
-  'Fluid Mechanics', 'Thermodynamics', 'Theory of Machines', 'Machine Design',
-  'Heat Transfer', 'Manufacturing Engineering', 'Structural Analysis',
-  'RCC & Steel Structures', 'Geotechnical Engineering', 'Environmental Engineering',
-  'Transportation Engineering', 'Surveying', 'General Aptitude',
+// Subjects grouped by stream, so the dropdown is organised (not one long flat list).
+// Must match the website's filter groups (components/KnowledgePitaraPage.tsx).
+const SUBJECT_GROUPS: { group: string; items: string[] }[] = [
+  { group: 'Mechanical', items: [
+    'Engineering Mechanics', 'Strength of Materials', 'Fluid Mechanics', 'Fluid Machinery',
+    'Thermodynamics', 'Basic Thermodynamics', 'Applied Thermodynamics', 'Heat Transfer',
+    'Theory of Machines', 'Machine Design', 'Manufacturing Engineering', 'Material Science',
+  ] },
+  { group: 'Civil', items: [
+    'Structural Analysis', 'RCC & Steel Structures', 'Geotechnical Engineering',
+    'Environmental Engineering', 'Transportation Engineering', 'Surveying', 'Hydrology',
+    'Building Materials and Construction', 'Irrigation Engineering', 'Open Channel Flow',
+    'Estimation & Costing', 'CPM & PERT',
+  ] },
+  { group: 'General', items: [
+    'Engineering Mathematics', 'General Aptitude', 'Quant Aptitude',
+  ] },
 ];
+const SUBJECTS = SUBJECT_GROUPS.flatMap((g) => g.items);
 
 const emptyForm: Partial<PdfItem> = {
   title: '',
@@ -418,7 +430,11 @@ export default function PdfStore() {
                       className="input-field"
                     >
                       <option value="">— None —</option>
-                      {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
+                      {SUBJECT_GROUPS.map((g) => (
+                        <optgroup key={g.group} label={g.group}>
+                          {g.items.map((s) => <option key={s} value={s}>{s}</option>)}
+                        </optgroup>
+                      ))}
                     </select>
                   </div>
 

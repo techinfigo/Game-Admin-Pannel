@@ -30,6 +30,7 @@ const FeedbackScreenshots = React.lazy(() => import('./admin/FeedbackScreenshots
 const HeroSlides = React.lazy(() => import('./admin/HeroSlides'));
 const ExamPages = React.lazy(() => import('./admin/ExamPages'));
 const TestSeriesPageEditor = React.lazy(() => import('./admin/TestSeriesPageEditor'));
+const BundleTiers = React.lazy(() => import('./admin/BundleTiers'));
 const Webinars = React.lazy(() => import('./admin/Webinars'));
 const WebinarLeads = React.lazy(() => import('./admin/WebinarLeads'));
 const CourseBanners = React.lazy(() => import('./admin/CourseBanners'));
@@ -159,6 +160,11 @@ export default function App() {
             <Route path="test-series-page" element={
               <React.Suspense fallback={<Loading />}>
                 <TestSeriesPageEditor />
+              </React.Suspense>
+            } />
+            <Route path="bundle-tiers" element={
+              <React.Suspense fallback={<Loading />}>
+                <BundleTiers />
               </React.Suspense>
             } />
             <Route path="webinars" element={

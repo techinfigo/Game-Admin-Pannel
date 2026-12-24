@@ -34,6 +34,7 @@ import {
   CreditCard,
   FileStack,
   Ticket,
+  Gift,
   Radio,
   ClipboardList,
   Layers
@@ -79,6 +80,7 @@ const navGroups = [
       { path: '/admin/pdf-store', icon: ShoppingBag, label: 'PDF Store' },
       { path: '/admin/bundle-tiers', icon: Layers, label: 'Bundle Discounts' },
       { path: '/admin/coupons', icon: Ticket, label: 'Coupons' },
+      { path: '/admin/referrals', icon: Gift, label: 'Referrals' },
       { path: '/admin/students', icon: UserCheck, label: 'Students' },
       { path: '/admin/transactions', icon: CreditCard, label: 'Transactions' },
       { path: '/admin/mentorship-leads', icon: HeartHandshake, label: '1:1 Mentorship' },

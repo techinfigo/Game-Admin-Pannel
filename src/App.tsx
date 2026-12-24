@@ -40,6 +40,7 @@ const Transactions = React.lazy(() => import('./admin/Transactions'));
 const MentorshipLeads = React.lazy(() => import('./admin/MentorshipLeads'));
 const CallRequests = React.lazy(() => import('./admin/CallRequests'));
 const Coupons = React.lazy(() => import('./admin/Coupons'));
+const Referrals = React.lazy(() => import('./admin/Referrals'));
 const PageContent = React.lazy(() => import('./admin/PageContent'));
 const SchoolInterests = React.lazy(() => import('./admin/SchoolInterests'));
 
@@ -210,6 +211,11 @@ export default function App() {
             <Route path="coupons" element={
               <React.Suspense fallback={<Loading />}>
                 <Coupons />
+              </React.Suspense>
+            } />
+            <Route path="referrals" element={
+              <React.Suspense fallback={<Loading />}>
+                <Referrals />
               </React.Suspense>
             } />
             <Route path="page-content" element={

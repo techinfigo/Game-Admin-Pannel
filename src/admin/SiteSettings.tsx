@@ -17,6 +17,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   phone: '+91 98765 43210',
   whatsappNumber: '+91 98765 43210',
   email: 'contact@gameacademy.in',
+  notifyEmail: '',
   classplusPortalLink: 'https://web.classplusapp.com/login',
   instagram: 'https://instagram.com/game_academy',
   youtube: 'https://youtube.com/@game_academy',
@@ -215,6 +216,22 @@ export default function SiteSettingsPage() {
                 />
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
+            </div>
+
+            <div>
+              <label className="label-text">Order notification email</label>
+              <div className="relative">
+                <input
+                  type="email"
+                  name="notifyEmail"
+                  value={settings.notifyEmail || ''}
+                  onChange={handleInputChange}
+                  className="input-field pl-10"
+                  placeholder="e.g. orders@gameacademy.in"
+                />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Where you get a “new sale” alert each time a PDF is purchased (which PDF, amount, which student). Leave blank to turn team alerts off.</p>
             </div>
 
             <div>
